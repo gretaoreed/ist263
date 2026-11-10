@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburger</title>
+    <!--
+    CSS
+    1. large - no hamburger 
+    2. Small - show hamburger
+    3. larger - no X
+    4. small - show X
+    5. large - links stacked
+    6. small - links stack
+    JavaScript
+    7. click on hamburger links should show
+    8. click on X hide the links
+    -->
+
+    <style>
+        #hamburger {width: 40px;}
+        .firstrow {display: flex; justify-content: space-between;}
+
+        /* Large screens: no hamburger, no X, links stacked and always visible */
+        @media only screen and (min-width: 900px) {
+            #hamburger, #close {display: none;}
+            #navitems {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        /* Small screens: hamburger + X, links stacked and hidden until opened */
+        @media only screen and (max-width: 899px) {
+            #navitems {
+                display: none;
+                flex-direction: column;
+            }
+            #navitems.open {
+                display: flex;
+            }
+        }
+    </style>
+    <script>
+        function showNav() {
+            document.getElementById("navitems").classList.add("open");
+        }
+        function hideNav() {
+            document.getElementById("navitems").classList.remove("open");
+        }
+    </script>
+</head>
+<body>
+    <div class="firstrow">
+        <div><img id="hamburger" src="https://laferger.github.io/ist263/images/hamburger.png" alt="Hamburger icon" onclick="showNav();"></div>
+    </div>
+    <div id="close" onclick="hideNav();">X</div>
+    <div>
+    <nav id="navitems">
+        <a href="#">About</a>
+        <a href="#">Skills</a>
+        <a href="#">Contact</a>
+    </nav>
+    </div>
+</body>
+</html>
