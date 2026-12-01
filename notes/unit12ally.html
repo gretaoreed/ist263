@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A11y</title>
+    <style>
+        .skip {
+            background-color: purple;
+            padding: 8px;
+            border: 2px solid black;
+            position: absolute; /* position relative to top left of viewport */
+            left: -999px; /* pushes item off screen */
+            top: 10px;
+        }
+        .skip:focus { /* focus is when it's tabbed to */
+            left: 10px;
+        }
+        h1 {
+            font-family: 'Monoton', cursive;
+            optical-sizing: auto;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+</head>
+<body> 
+    <h1>Accessibility</h1>
+    <a href="#skip" class="skip">Skip to Content</a>
+    <nav>
+        <a href="http://www.amazon.com" tabindex="3">Amazon</a><br>
+        <a href="http://www.google.com" tabindex="2">Google</a><br>
+        <a href="http://www.ebay.com" tabindex="1">Ebay</a><br>
+  </nav>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <p id="skip">This is the main content of the site.   </p>
+</body>
+    

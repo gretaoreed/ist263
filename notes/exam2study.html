@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #navlinks { display: none; }              /* menu starts hidden */
+  </style>
+  <script>
+    function showMenu() {
+      document.getElementById("navlinks").style.display = "block";   // show
+    }
+    function hideMenu() {
+      document.getElementById("navlinks").style.display = "none";    // hide
+    }
+    function changeText() {
+      document.getElementById("message").innerHTML = "<p>Hello</p>";
+      document.getElementById("pic").setAttribute("src", "otto.png");
+      document.getElementById("box").style.backgroundColor = "#ffffff";
+    }
+    function readInput() {
+      var typed = document.getElementById("myformid").value;         // what the user typed
+      alert(typed);
+    }
+  </script>
+</head>
+<body>
+  <a href="#" onclick="showMenu()">&#9776;</a>             <!-- hamburger icon -->
+  <nav id="navlinks">                                      <!-- id matches getElementById -->
+    <a href="a.html">Home</a>
+    <a href="#" onclick="hideMenu()">Close</a>
+  </nav>
+
+  <div id="message"></div>
+  <img id="pic" src="old.png" alt="Pic">
+  <div id="box">Box</div>
+
+  <input type="text" id="myformid">
+  <button onclick="readInput()">Read</button>
+  <button onclick="changeText(); hideMenu()">Run two functions</button>
+</body>
