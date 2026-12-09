@@ -126,7 +126,7 @@ nav a:hover, nav a:focus {
   color: #faf6ee;
 }
 
-.band3 h1, .band3 h2 {
+.band3 h2 {
   color: #faf6ee;
 }
 
@@ -203,7 +203,6 @@ figcaption {
 
 .hero h1 {
   text-align: center;
-  font-size: 3em;
   margin: 50px 20px 30px 20px;
 }
 
